@@ -1,0 +1,113 @@
+{
+  "dataset": {
+    "name": "Breast Cancer Wisconsin (Diagnostic)",
+    "samples": 569,
+    "features": 30,
+    "classes": [
+      "malignant",
+      "benign"
+    ]
+  },
+  "results": [
+    {
+      "tool": "LazyPredict",
+      "best_model": "PassiveAggressiveClassifier",
+      "metrics": {
+        "accuracy": 0.9912,
+        "balanced_accuracy": 0.9881,
+        "f1_weighted": 0.9912
+      },
+      "top_models": [
+        {
+          "Model": "PassiveAggressiveClassifier",
+          "Accuracy": 0.9912280701754386,
+          "Balanced Accuracy": 0.9880952380952381,
+          "ROC AUC": 0.9947089947089947,
+          "F1 Score": 0.9912054752585661,
+          "Precision": 0.9913482335976929,
+          "Recall": 0.9912280701754386,
+          "Time Taken": 0.047898054122924805
+        },
+        {
+          "Model": "LogisticRegression",
+          "Accuracy": 0.9824561403508771,
+          "Balanced Accuracy": 0.9811507936507937,
+          "ROC AUC": 0.9953703703703703,
+          "F1 Score": 0.9824561403508771,
+          "Precision": 0.9824561403508771,
+          "Recall": 0.9824561403508771,
+          "Time Taken": 0.06324267387390137
+        },
+        {
+          "Model": "SVC",
+          "Accuracy": 0.9824561403508771,
+          "Balanced Accuracy": 0.9811507936507937,
+          "ROC AUC": 0.9950396825396826,
+          "F1 Score": 0.9824561403508771,
+          "Precision": 0.9824561403508771,
+          "Recall": 0.9824561403508771,
+          "Time Taken": 0.052843570709228516
+        },
+        {
+          "Model": "CalibratedClassifierCV",
+          "Accuracy": 0.9736842105263158,
+          "Balanced Accuracy": 0.9642857142857143,
+          "ROC AUC": 0.9937169312169312,
+          "F1 Score": 0.9734654095556351,
+          "Precision": 0.9747368421052632,
+          "Recall": 0.9736842105263158,
+          "Time Taken": 0.10740017890930176
+        },
+        {
+          "Model": "SGDClassifier",
+          "Accuracy": 0.9649122807017544,
+          "Balanced Accuracy": 0.9672619047619048,
+          "ROC AUC": 0.9943783068783069,
+          "F1 Score": 0.9650731808230041,
+          "Precision": 0.9658578263841422,
+          "Recall": 0.9649122807017544,
+          "Time Taken": 0.045686960220336914
+        }
+      ],
+      "model_repr": "LazyPredict returns leaderboard metrics rather than a reusable fitted estimator object.",
+      "runtime_seconds": 3.29
+    },
+    {
+      "tool": "Optuna",
+      "best_model": "logistic_regression",
+      "metrics": {
+        "accuracy": 0.9825,
+        "f1": 0.9861,
+        "roc_auc": 0.9964,
+        "cv_accuracy": 0.9824
+      },
+      "best_params": {
+        "lr_c": 0.23728763003017453,
+        "lr_max_iter": 427
+      },
+      "n_trials": 15,
+      "model_repr": "Pipeline(steps=[('scaler', StandardScaler()),\n                ('model',\n                 LogisticRegression(C=0.23728763003017453, max_iter=427,\n                                    random_state=42, solver='liblinear'))])",
+      "runtime_seconds": 16.04
+    },
+    {
+      "tool": "RandomizedSearchCV",
+      "best_model": "RandomForestClassifier",
+      "metrics": {
+        "accuracy": 0.9561,
+        "f1": 0.9655,
+        "roc_auc": 0.9937,
+        "cv_accuracy": 0.9604
+      },
+      "best_params": {
+        "n_estimators": 100,
+        "min_samples_split": 8,
+        "min_samples_leaf": 4,
+        "max_depth": 9,
+        "criterion": "entropy"
+      },
+      "n_candidates_tested": 15,
+      "model_repr": "RandomForestClassifier(criterion='entropy', max_depth=np.int64(9),\n                       min_samples_leaf=np.int64(4),\n                       min_samples_split=np.int64(8),\n                       n_estimators=np.int64(100), random_state=42)",
+      "runtime_seconds": 59.88
+    }
+  ]
+}
